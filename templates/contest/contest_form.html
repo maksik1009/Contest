@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+  Подать заявку на конкурс
+{% endblock %}
+
+{% block content %}
+  {% with data=form.instance %}
+  {% if '/edit/' in request.path %}
+    <h2>Редактировать заявку {{ data.pk }}</h2>
+  {% else %}
+    <h2>Подать заявку</h2>
+  {% endif %}
+  <div class="card col-4">
+    <div class="card-header">
+      Конкурс мороженого
+    </div>
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if 'edit' in request.path %}
+          {% bootstrap_form form %}
+          {% bootstrap_button button_type="submit" content="Сохранить" %}
+        {% else %}
+          {% bootstrap_form form %}
+          {% bootstrap_button button_type="submit" content="Отправить" %}
+        {% endif %}
+      </form>
+    </div>
+  </div>
+  {% if form.is_valid %}
+    <h2>Рецепт мороженого "{{ data.title }}" принят на конкурс!</h2>
+     Номер заявки: {{ data.id }}
+  {% endif %}
+  {% endwith %}
+  <hr>
+  <div>
+    <a href="{% url 'contest:list' %}">Список всех заявок</a>
+  </div>
+{% endblock %}

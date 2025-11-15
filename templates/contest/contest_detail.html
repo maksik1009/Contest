@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+  ID записи: {{ object.id }}
+  <hr>
+  {% if object.image %}
+    <div>
+      <!-- Картинку сделаем побольше, чем на странице list/: высотой 200px -->
+      <img src="{{ object.image.url }}" height="200">
+    </div>
+  {% endif %}
+    <h2>Привет, {{ object.title }}. {{ contest.description }}</h2>
+  {% if user.is_authenticated %}
+  <!-- Указываем, на какой адрес нужно отправить POST-запрос -->
+    <form action="{% url 'contest:add_comment' object.pk %}" method="post" class="col-3">
+      {% csrf_token %}
+      {% bootstrap_form form %}
+      {% bootstrap_button button_type="submit" content="Отправить комментарий" %}
+    </form>
+  {% endif %}
+  <!-- В цикле перебираем и выводим поздравления -->
+  {% for congratulation in congratulations %}
+    <hr>
+    <p>
+      {{ congratulation.author.username }}
+      прокомментировал {{ congratulation.created_at|date:"d M Y H:i" }}
+    </p>
+    <p><b>{{ congratulation.text }}</b></p>
+  {% endfor %}
+{% endblock content %}

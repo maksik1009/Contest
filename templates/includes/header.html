@@ -1,0 +1,78 @@
+{% load static %}
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+    <div class="container">
+      <div 
+        class="navbar-toggler" 
+        type="button" 
+        data-toggle="collapse" 
+        data-target="#navbarNav" 
+        aria-controls="navbarNav" 
+        aria-expanded="false" 
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        {% with request.resolver_match.view_name as view_name %}            
+        
+        <!-- Левая часть меню -->
+        <ul class="nav nav-pills me-auto">
+          <li class="nav-item">              
+            <a class="nav-link {% if view_name == 'homepage:index' %} active {% endif %}" 
+               href="{% url 'homepage:index' %}">Главная</a> 
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'ice_cream:ice_cream_list' %} active {% endif %}" 
+               href="{% url 'ice_cream:ice_cream_list' %}">Каталог мороженого</a> 
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'about:description' %} active {% endif %}" 
+               href="{% url 'about:description' %}">О проекте</a> 
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'contest:create' %} active {% endif %}" 
+               href="{% url 'contest:create' %}">Конкурс</a>
+          </li>
+        </ul>
+
+        <!-- Правая часть меню -->
+        <ul class="nav nav-pills ms-auto">
+          {% if user.is_authenticated %}
+            <ul class="nav nav-pills ms-auto align-items-center">
+              <li class="nav-item ms-3">
+                <span class="navbar-text">Пользователь: <b>{{ user.username }}</b></span>
+              </li>
+              <li class="nav-item ms-3">
+                <a class="nav-link {% if view_name == 'password_change' %} active {% endif %}" 
+                  href="{% url 'password_change' %}">Изменить пароль</a>
+              </li>
+              <li class="nav-item ms-3">
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-link nav-link p-0">Выйти</button>
+                </form>
+              </li>
+            </ul>
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link {% if view_name == 'login' %} active {% endif %}" 
+                 href="{% url 'login' %}">Войти</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {% if view_name == 'registration' %} active {% endif %}" 
+                 href="{% url 'registration' %}">Регистрация</a>
+            </li>
+          {% endif %}
+        </ul>
+
+        {% endwith %}
+      </div>
+
+      <a class="navbar-brand ms-3"  href="{% url 'homepage:index' %}">
+        <img src="{% static 'img/logo.png' %}" height="50" class="d-inline-block align-top" alt="">            
+      </a>         
+    </div>
+  </nav>
+</header>
